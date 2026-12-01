@@ -1,6 +1,7 @@
 import {Controller, Delete, Get, Inject, Param, Post} from "@nestjs/common";
 import {FeatureService} from "./feature.service.js";
 import {Feature} from "./feature.entity.js";
+import {ResponseDto} from "../utils/response.dto.js";
 
 @Controller('api/v1/feature')
 export class FeatureController {
@@ -10,6 +11,11 @@ export class FeatureController {
     @Get(':name')
     getFeature(@Param('name') name: string): Promise<Feature | null> {
         return this.featureService.findByName(name);
+    }
+
+    @Get()
+    getFeatures(): Promise<ResponseDto<Feature>> {
+        return this.featureService.findAll();
     }
 
     @Post(':name')
